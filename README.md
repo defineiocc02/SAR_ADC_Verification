@@ -1,12 +1,14 @@
-# SAR_ADC_Verification
+# <img src="https://raw.githubusercontent.com/defineiocc02/defineiocc02/main/assets/river.svg" alt="" width="34" height="34"> 16 位 SAR ADC 残差估计算法对照
 
-![状态](https://img.shields.io/badge/%E7%8A%B6%E6%80%81-%E5%8E%9F%E5%9E%8B%E9%AA%8C%E8%AF%81-0969da?style=flat-square) ![类型](https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-%E6%95%B0%E5%80%BC%E9%AA%8C%E8%AF%81-6e7781?style=flat-square) ![技术栈](https://img.shields.io/badge/%E6%8A%80%E6%9C%AF%E6%A0%88-MATLAB-6e7781?style=flat-square) ![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E6%9C%AA%E6%8C%87%E5%AE%9A-6e7781?style=flat-square) [![Numerical contracts](https://github.com/defineiocc02/SAR_ADC_Verification/actions/workflows/numeric-validation.yml/badge.svg)](https://github.com/defineiocc02/SAR_ADC_Verification/actions/workflows/numeric-validation.yml)
+在相同噪声和失配假设下，比较七种冗余残差估计方法。完整分析用 MATLAB，Octave 可单独核对查表和频谱计算。
 
-> 16-bit SAR ADC 冗余残差估计算法的 MATLAB 行为级数值验证与对比。
+[MATLAB 入口](Code/Modularized_Framework/Core/main.m)　·　[频谱计算](Code/Modularized_Framework/Core/adc_spectrum.m)　·　[Octave 测试](tests/run_numeric_tests.m)　·　[复现步骤](#快速开始)
 
-## 这是什么
+## 比较方法
 
-在明确的噪声与失配假设下，比较 MLE、BE、DLR、ATA、ALA、HT-LA、Adaptive 七种冗余残差估计算法对 16-bit SAR ADC 动态性能的影响。模型包含 kT/C 采样噪声、比较器热噪声、单位电容失配、AR-1 慢漂移与基准下垂，输出 SNDR、残差压缩比与频谱图。仓库同时提供一组可在 Octave 下自动运行的数值契约测试，用于锁定查表与频谱计算的约定，而不是验证某个电路指标。
+模型包含 kT/C 采样噪声、比较器热噪声、单位电容失配、AR-1 慢漂移与基准下垂。比较对象为 MLE、BE、DLR、ATA、ALA、HT-LA 和 Adaptive，主要观察 SNDR、残差压缩比和频谱。
+
+**读图前请注意**　数值计算已修订，旧图表尚未按修订后的方法重跑。仓库中的历史排名不能用于选定算法。
 
 ## 当前状态
 
@@ -106,7 +108,7 @@ References/                               4 篇参考论文 PDF
 
 ## 相关仓库
 
-暂无直接关联的仓库。
+[数字校准与定点重构](https://github.com/defineiocc02/Digital_process.srcs)给出了 SRM 残差估计器与定点数据通路的 SystemVerilog 实现。
 
 ## 许可
 
