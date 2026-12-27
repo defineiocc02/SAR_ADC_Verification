@@ -1,8 +1,10 @@
-# <img src="https://raw.githubusercontent.com/defineiocc02/defineiocc02/main/assets/river.svg" alt="" width="34" height="34"> 16 位 SAR ADC 残差估计算法对照
+# <img src="https://raw.githubusercontent.com/defineiocc02/defineiocc02/main/assets/river.svg" alt="" width="34" height="34"> Residue Estimation for a 16-bit SAR ADC
+
+Compare seven estimators under the same noise and mismatch assumptions. MATLAB runs the full model. Octave tests lookup tables and spectrum calculations. The historical plots predate the numerical fixes.
+
+[MATLAB entry](Code/Modularized_Framework/Core/main.m)　·　[Spectrum analysis](Code/Modularized_Framework/Core/adc_spectrum.m)　·　[Octave tests](tests/run_numeric_tests.m)　·　[Reproduce](#快速开始)
 
 在相同噪声和失配假设下，比较七种冗余残差估计方法。完整分析用 MATLAB，Octave 可单独核对查表和频谱计算。
-
-[MATLAB 入口](Code/Modularized_Framework/Core/main.m)　·　[频谱计算](Code/Modularized_Framework/Core/adc_spectrum.m)　·　[Octave 测试](tests/run_numeric_tests.m)　·　[复现步骤](#快速开始)
 
 ## 比较方法
 
